@@ -54,8 +54,8 @@ const colors=[['#5d70bb','#4256a2','#eaf0ff'],['#d36786','#ab3659','#ffedf2'],['
 /** 도면의 숫자는 부스 번호, 문자열은 길찾기 표식, 0은 미운영 공간. */
 /** @type {Record<number,(number|string)[]>[]} */
 const plans=[
- {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[25,26,12,13,14,22,'계단','화장실'],3:['홈베이스',15,16,24,0,'계단','화장실']},
- {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',25,26,11,10,9,8,7,6],3:[0,0,0,'홈베이스',18,0,0,0,0,20,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
+ {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,25,12,13,14,22,'계단','화장실'],3:['홈베이스',15,16,24,0,'계단','화장실']},
+ {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,'홈베이스',18,0,0,0,0,20,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
  {'-1':[0,'급식소 입구'],1:[0,0,0,0,'화장실','현관',23],2:[0,0,0,0,'화장실','계단'],3:['정보검색실',19,0,0,0,'화장실','계단']}
 ];
 let building=0, floor=2, selected=0;
@@ -114,7 +114,7 @@ function drawMap(rooms){
   /** @param {(string|number)[]} items @param {string} [tracks] */
   const strip=(items,tracks='')=>'<div class="strip" style="grid-template-columns:'+(tracks||'repeat('+items.length+',1fr)')+'">'+items.map(cell).join('')+'</div>';
   const hall='<div class="hall">복도</div>';
-  const home='<div class="home"><strong>공용 홈베이스</strong>'+cell(25)+cell(26)+'</div>';
+  const home=floor===2?'<div class="home"><strong>공용 홈베이스</strong>'+rooms.slice(0,building===1?3:2).map(cell).join('')+'</div>':'';
   const stairs='<div class="side">'+cell('계단')+cell('화장실')+'</div>';
   let body='';
   switch(key){
@@ -123,7 +123,8 @@ function drawMap(rooms){
     case '0:1':
       body=cell('중앙현관')+'<div class="wing">'+hall+strip(rooms.slice(1,6),'1fr 1fr 1fr 1.8fr 1.7fr')+'</div>'+stairs;break;
     case '1:2':
-      body='<div class="upper">'+cell('도서실')+home+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+hall+strip(rooms.slice(3));break;
+      body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+
+        home+hall+strip(rooms.slice(3));break;
     case '1:4':case '1:3':
       body='<div class="upper"><div class="wing">'+hall+strip([0,0,0])+'</div>'+cell('홈베이스')+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
         (floor===4?strip(rooms.slice(4),'1fr 1fr .4fr 1fr 1fr 1fr'):strip(rooms.slice(4),'1.2fr 1fr .9fr .4fr .4fr 1.15fr 1.15fr'));break;
