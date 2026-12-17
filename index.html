@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#bceaff">
+  <title>내토제 부스 지도 · 2026 제23회 내토제</title>
+  <meta name="description" content="내토중학교 내토제에서 학급·동아리·특별 부스 26곳의 위치와 체험 내용을 찾아보세요.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235d70bb'/%3E%3Cpath d='M5 23Q30 2 29 13T16 13T3 13T16 13L28 23' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./map.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <symbol id="bow" viewBox="0 0 96 40"><path d="M3 36Q33 21 48 12C81 -8 100 9 89 17S53 16 48 12C15 -8 -4 9 7 17S43 16 48 12Q70 26 93 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="school" viewBox="0 0 32 32"><path d="M4 27V13h5m14 0h5v14M2 27h28M10 27V12m12 0v15M8 13l8-6 8 6M16 7V2l6 1-6 2m-2 22v-6h4v6M7 17v1m0 3v1m18-5v1m0 3v1"/><circle cx="16" cy="15" r="2"/></symbol>
+    <symbol id="spark" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M0 10Q9 9 10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10"/></symbol>
+  </defs></svg>
+  <dialog id="intro" aria-label="제23회 내토제 초대장">
+    <div class="poster">
+      <svg class="frame" aria-hidden="true" viewBox="0 0 360 620" preserveAspectRatio="none">
+        <path id="border" d="M50 45H70C112 45 107 4 172 4H188C253 4 248 45 290 45H310Q356 45 356 92V566Q356 616 306 616H54Q4 616 4 566V92Q4 45 50 45Z"/>
+        <use href="#border" transform="translate(7 8) scale(.961 .974)"/>
+      </svg>
+      <div class="invite">내토중학교<svg aria-hidden="true"><use href="#bow"/></svg></div>
+      <div class="edition">2026 제23회 내토제</div>
+      <svg id="slogan" role="img" aria-label="내 삶을, 토닥이는, 제일 특별한 오늘" viewBox="0 0 292 326" fill="none" stroke="currentColor" stroke-width="4">
+        <g stroke-width="8">
+          <path d="M10 6V91H64M76 4V100M76 51H97M97 4V100"/>
+          <path d="M106 119H12V180H106M12 149H104M59 180V209M3 209H112"/>
+          <path d="M6 232H57M32 232V260L5 316M32 260L58 315M51 263H76M76 227V323M97 227V323"/>
+        </g>
+        <g transform="translate(128 49)">
+          <path d="M16 0V6L2 21M16 6L30 20M39 0V24M39 11H49M2 29H19V37H3V46H21M28 29H43V46H28Z"/>
+          <path d="M83 1a18 8 0 1 0 .01 0M58 23H109M63 30H103V38H63V47H105"/>
+        </g>
+        <g transform="translate(128 163)">
+          <path d="M30 1H3V24H30M40 0V27M40 12H50M3 32H40V50"/>
+          <path d="M74 3a13 20 0 1 0 .01 0M100 0V50"/>
+          <path d="M122 0V16H161M117 25H166M122 32V47H162"/>
+        </g>
+        <g transform="translate(115 280) scale(.475 .72)">
+          <path d="M16 1a13 12 0 1 0 .01 0M41 0V26M4 31H41V39H4V47H43"/>
+          <path d="M110 0H72V18H111M72 9H110M66 26H116M71 34H110V51"/>
+          <path d="M126 0V24H152V0M126 11H152M152 7H165M152 17H165M165 0V27M126 31H165V39H126V48H166"/>
+          <path d="M182 7H216M192 0H206M199 12a12 9 0 1 0 .01 0M225 0V36M225 15H236M187 36V48H227"/>
+        </g>
+        <g transform="translate(241 280) scale(.45 .72)">
+          <path d="M25 1a20 14 0 1 0 .01 0M25 29V45M0 45H50"/>
+          <path d="M63 0V16H102M58 25H107M63 32H103V40H63V48H104"/>
+        </g>
+      </svg>
+      <p>2026. 12. 29. (화) – 12. 30. (수)<br>내토중학교 교내 및 내토관</p>
+      <button id="skip">지도 바로 보기 <span>→</span></button>
+    </div>
+  </dialog>
+  <header>
+    <div id="sky" aria-hidden="true"></div>
+    <div class="brand"><svg aria-hidden="true"><use href="#bow"/></svg><span>2026 제23회 내토제</span></div>
+    <h1>내토제 부스 지도</h1>
+    <search>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6"/></svg>
+      <input id="query" type="search" aria-label="전체 부스 검색" placeholder="부스명, 번호, 학급, 장소 검색" autocomplete="off" enterkeyhint="search" aria-controls="results">
+      <button id="clear" aria-label="검색어 지우기" hidden><svg aria-hidden="true"><use href="#x"/></svg></button>
+      <div id="results" hidden></div>
+    </search>
+  </header>
+  <main>
+    <nav aria-label="건물 선택" id="buildings"></nav>
+    <div class="page">
+      <section class="left" aria-label="층별 지도">
+        <div class="controls">
+          <nav aria-label="층 선택" id="floors"></nav>
+          <button id="zoom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg>확대</button>
+        </div>
+        <div id="map"></div>
+        <div class="legend"><i></i>체험 부스<i></i>미운영 공간<i></i>복도</div>
+      </section>
+      <section class="directory">
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg><span id="heading" aria-live="polite"></span><small id="total"></small></h2>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+  <footer>내토중학교 <svg aria-hidden="true"><use href="#bow"/></svg><button id="again">인트로 다시 보기</button></footer>
+  <dialog id="large" aria-label="확대 지도"><div class="controls"><strong></strong><button aria-label="확대 지도 닫기"><svg aria-hidden="true"><use href="#x"/></svg></button></div><div class="pan"></div><p>지도를 좌우로 움직여 보세요.</p></dialog>
+  <dialog id="detail" aria-labelledby="title"></dialog>
+  <aside id="preview" hidden aria-hidden="true"></aside>
+</body>
+</html>
