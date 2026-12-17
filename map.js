@@ -49,13 +49,16 @@ const entries = [
  ['홈베이스 피아노 옆','학부모회 부스(먹거리 부스)','피아노 옆에서 학부모회 먹거리 부스를 찾아보세요.'],
  ['홈베이스 도서관 앞','두더지잡기, 펀치 게임, 슈팅 게임 부스','도서관 앞에서 세 가지 게임을 즐겨 보세요.','','학교폭력 OUT 도서실']
 ];
+// 세 전시는 한 공간을 공유하며 체험 부스 번호와 구분한다.
+const exhibitions=['교과 활동 작품','방과후 프로그램 / 동아리 / 기타','포토존'];
+const exhibitionId=entries.push(['홈베이스','전시 안내',exhibitions.map((title,i)=>'전시 '+(i+1)+' '+title).join(' ')]);
 const buildings=['본관','후관','별관'];
 const colors=[['#5d70bb','#4256a2','#eaf0ff'],['#d36786','#ab3659','#ffedf2'],['#359c98','#126c69','#e0f6f5']];
 /** 도면의 숫자는 부스 번호, 문자열은 길찾기 표식, 0은 미운영 공간. */
 /** @type {Record<number,(number|string)[]>[]} */
 const plans=[
- {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,25,12,13,14,22,'계단','화장실'],3:['홈베이스',15,16,24,0,'계단','화장실']},
- {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,'홈베이스',18,0,0,0,0,20,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
+ {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,25,12,13,14,22,'계단','화장실'],3:[exhibitionId,15,16,24,0,'계단','화장실']},
+ {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,exhibitionId,18,0,0,0,0,20,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
  {'-1':[0,'급식소 입구'],1:[0,0,0,0,'화장실','현관',23],2:[0,0,0,0,'화장실','계단'],3:['정보검색실',19,0,0,0,'화장실','계단']}
 ];
 let building=0, floor=2, selected=0;
@@ -64,6 +67,7 @@ function badge(id){return '<b class="num">'+id+'</b>'}
 /** @param {number} id @param {boolean} [search] */
 function row(id,search=false){
   const [room,name]=entries[id-1];
+  if(id===exhibitionId)return '<button class="row exhibit" data-id="'+id+'">'+art(3)+'<span><b>전시 안내</b><em>'+locationOf(id)+'</em><em>'+exhibitions.join(' · ')+'</em></span></button>';
   return '<button class="row" data-id="'+id+'">'+badge(id)+art(id)+'<span><b>'+name+'</b><em>'+(search?locationOf(id):room)+'</em></span></button>';
 }
 function render(){
@@ -78,8 +82,9 @@ function render(){
   if(focused)el('#'+focused+' [aria-pressed=true]').focus({preventScroll:true});
   const rooms=plans[building][floor];
   const ids=rooms.filter(v=>typeof v==='number').filter(Boolean).sort((a,b)=>a-b);
-  el('#heading').textContent=buildings[building]+' '+(floor<0?'지하 1':floor)+'층 부스';
-  el('#total').textContent=ids.length+'개';
+  const hasExhibit=ids.includes(exhibitionId);
+  el('#heading').textContent=buildings[building]+' '+(floor<0?'지하 1':floor)+'층 부스'+(hasExhibit?'·전시':'');
+  el('#total').textContent=hasExhibit?'부스 '+(ids.length-1)+' · 전시 '+exhibitions.length:ids.length+'개';
   el('#list').innerHTML=ids.map(id=>row(id)).join('')||'<p>이 층에는 운영하는 부스가 없어요.</p>';
   el('#map').innerHTML=drawMap(rooms);
 }
@@ -104,6 +109,7 @@ function drawMap(rooms){
   };
   /** @param {string|number} v */
   const cell=v=>{
+    if(v===exhibitionId)return '<button class="exhibit" data-id="'+v+'" aria-label="3층 홈베이스 전시 안내">'+art(3)+'<b>전시</b><span>홈베이스</span></button>';
     if(typeof v==='number'&&v){
       const label=({19:'진로실',23:'별관 1층 · 포토부스',25:'피아노 옆',26:'도서관 앞'})[v]||entries[v-1][0];
       return '<button data-id="'+v+'" aria-label="'+v+'번 '+label+' '+entries[v-1][1]+'">'+badge(v)+art(v)+'<span>'+label+'</span></button>';
@@ -119,14 +125,14 @@ function drawMap(rooms){
   let body='';
   switch(key){
     case '0:2':case '0:3':
-      body=(floor===2?home:cell('홈베이스'))+'<div class="wing">'+hall+strip(rooms.slice(-6,-2))+'</div>'+stairs;break;
+      body=(floor===2?home:cell(rooms[0]))+'<div class="wing">'+hall+strip(rooms.slice(-6,-2))+'</div>'+stairs;break;
     case '0:1':
       body=cell('중앙현관')+'<div class="wing">'+hall+strip(rooms.slice(1,6),'1fr 1fr 1fr 1.8fr 1.7fr')+'</div>'+stairs;break;
     case '1:2':
       body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+
         home+hall+strip(rooms.slice(3));break;
     case '1:4':case '1:3':
-      body='<div class="upper"><div class="wing">'+hall+strip([0,0,0])+'</div>'+cell('홈베이스')+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
+      body='<div class="upper"><div class="wing">'+hall+strip([0,0,0])+'</div>'+cell(rooms[3])+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
         (floor===4?strip(rooms.slice(4),'1fr 1fr .4fr 1fr 1fr 1fr'):strip(rooms.slice(4),'1.2fr 1fr .9fr .4fr .4fr 1.15fr 1.15fr'));break;
     case '1:1':
       body='<div class="upper">'+cell(0)+cell('로비')+cell('출입구')+cell('화장실')+cell(0)+cell(0)+'</div>'+hall+strip(rooms.slice(2),'1.6fr 1.2fr 1fr 1.2fr .6fr 1.2fr 1.3fr');break;
@@ -162,6 +168,7 @@ function locationOf(id){
 /** @param {number} id */
 function description(id){
  const [room,name,info,club]=entries[id-1];
+ if(id===exhibitionId)return '<div class="copy exhibition"><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong><dl>'+exhibitions.map((title,i)=>'<dt>전시 '+(i+1)+'</dt><dd>'+title+'</dd>').join('')+'</dl></div>';
  const host=club||(id<17?room[0]+'학년 '+room[2]+'반':id===25?'학부모회':'특별 부스');
  return '<div class="hero">'+art(id)+'</div><div class="copy"><div class="host">'+badge(id)+host+'</div><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong>'+(info?'<p>'+info+'</p>':'')+'</div>';
 }
@@ -183,7 +190,7 @@ function searchAll(){
  results.hidden=!query.value.trim();
  if(results.hidden)return;
  const matches=entries.map((_,i)=>i+1).filter(id=>{
-   if(/^\d+(번)?$/.test(term))return id===parseInt(term,10);
+   if(/^\d+(번)?$/.test(term))return id!==exhibitionId&&id===parseInt(term,10);
    const [room]=entries[id-1];
    const group=id<17?room[0]+'학년 '+room[2]+'반':'';
    return term&&[...entries[id-1],locationOf(id),group].some(v=>clean(v||'').includes(term));

@@ -119,6 +119,15 @@ footer button{text-decoration:underline;text-underline-offset:3px}
 .home strong{font-size:clamp(10px,2.5cqw,16px);background:#fff;color:var(--dark);min-height:6cqw}
 .home button{font-size:clamp(10px,2.7cqw,17px);gap:.65cqw}
 .home .art{display:none}
+.plan .exhibit b{background:var(--dark);color:white;border-radius:8px;padding:.25em .65em}
+.b1 .exhibit .art{display:none}
+.row.exhibit{padding-inline:10px;background:var(--pale);border-radius:14px;margin-top:6px}
+.row.exhibit em{color:var(--ink)}
+.exhibition h3{margin-top:0;color:var(--dark)}
+.exhibition dl{display:grid;grid-template-columns:auto 1fr;margin:14px 0 0;font-size:15px;line-height:1.4}
+.exhibition dt,.exhibition dd{margin:0;padding:9px 8px;border-top:1px solid var(--pale)}
+.exhibition dt{color:var(--dark);background:var(--pale);font-weight:700}
+#large .plan .exhibit{width:auto;display:flex}
 .b1{grid-template-rows:auto auto var(--height)}
 .upper{grid-template-columns:1.5fr 1.8fr 1fr 1.15fr .7fr .8fr 1fr;min-height:11cqw}
 .b1.f2{grid-template: auto 7cqw var(--height) auto / 24% 1fr;background:none;box-shadow:none;padding:0;gap:0}
