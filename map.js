@@ -38,27 +38,29 @@ const entries = [
  ['3-3','촉감의 달인: 미스터리 박스','상자 속 물체를 촉감만으로 맞혀 보세요. 단계별 미션에 도전해 상품을 받을 수 있어요.'],
  ['3-4','용하다고 소문난 도령님','신내림 대신 AI 내림을 받은 도령님이 봐 주는 재미있는 점술 체험입니다.'],
  ['3-5','흑백오리사','눈을 가리고 미각과 후각만으로 음식을 맞히는 서바이벌 체험입니다.'],
- ['미술실','페이스 톡톡!!','페이스페인팅과 귀여운 타투 스티커를 체험해 보세요.','그린나래'],
- ['가우스실','서(書)로서(書)로','일신우일신과는 책갈피를 만들고, 책피움과는 필사를 체험해 보세요.','일신우일신&책피움','서로서로 수학'],
- ['진로실','내꿈을 찍어봐♥','나만의 꿈 배지를 만들고 사진으로 추억을 남겨 보세요.','내 꿈을 찾아서','진로진학 활동실 꿈뱃지'],
- ['외국어실','벼룩시장','','보물장터'],
+ ['미술실','페이스 톡톡!!','페이스 페인팅과 귀여운 감성 타투 스티커를 체험해 보세요.','그린나래'],
+ ['외국어실','서(書)로서(書)로','책 속의 구절이나 시어로 손글씨 책갈피를 만들어 보세요. 비즈와 압화로도 책갈피를 만들 수 있어요.','일신우일신','서로서로'],
+ ['진로실','내꿈을 찍어봐♥','나의 꿈을 찾고 사진으로 찍어 나만의 꿈 배지를 만들어 보세요. 친구와 함께 사진을 찍으며 추억도 남겨 보세요.','내 꿈을 찾아서','진로진학 활동실 꿈뱃지'],
+ ['가우스실','벼룩시장','중고 물품을 파는 벼룩시장을 체험해 보세요.','보물장터','수학'],
  ['다솜반','바닥 컬링 ‘보치아’: 굴리고, 점수따고, 뽑고','공을 굴려 점수를 얻고 뽑기에 도전해 보세요.'],
- ['교육복지실','행운상점',''],
- ['1층 전체 안내','포토부스','별관 1층에서 진행합니다. 세부 위치는 현장에서 확인해 주세요.'],
- ['3학년 상담실','마음을 잇는 우정 키링 공방','우정 키링을 만드는 체험입니다.'],
- ['홈베이스 피아노 옆','학부모회 부스(먹거리 부스)','피아노 옆에서 학부모회 먹거리 부스를 찾아보세요.'],
- ['홈베이스 도서관 앞','두더지잡기, 펀치 게임, 슈팅 게임 부스','도서관 앞에서 세 가지 게임을 즐겨 보세요.','','학교폭력 OUT 도서실']
+ ['교육복지실','행운상점','새해의 행운과 따뜻한 마음을 충전하는 힐링 체험\n① 나만의 행운 키링 만들기\n② 두근두근 새해 행운 뽑기\n③ 마음 온도 1도 올리기'],
+ ['1층 전체 안내','포토부스','친구들과 함께 축제에서 인생네컷을 남겨 보세요! 인화 사진도 받아 갈 수 있어요.'],
+ ['3학년 상담실','마음을 잇는 우정 키링 공방','친구와 짝을 지어 우정 키링을 만들고 서로에게 짧은 편지도 남겨 보세요.\n쫀득돌, 물라스틱, 행운의 거북이, 걱정인형, 아크릴, 비즈 등 다양한 키링 중에서 고를 수 있어요.','학생자치회'],
+ ['홈베이스 피아노 옆','내토분식(먹거리 부스)','학부모회에서 준비한 다양한 간식을 즐겨 보세요.\n다른 부스 체험 도장을 3번, 5번 받으면 각각 이용할 수 있어요.','학부모회','학부모회 부스'],
+ ['홈베이스 도서관 앞','학교폭력 OUT 게임','두더지 잡기, 펀치 게임, 농구 슈팅 게임에 도전해 보세요.\n다른 부스 체험 도장을 2번, 3번, 4번 받으면 각각 이용할 수 있어요.','','도서실'],
+ ['오일러실','필사(筆寫)적','책 속의 구절이나 시어를 다양한 재료에 필사해 보고 독서대도 직접 만들어 보세요.','책피움','필사적 수학']
 ];
 // 세 전시는 한 공간을 공유하며 체험 부스 번호와 구분한다.
-const exhibitions=['교과 활동 작품','방과후 프로그램 / 동아리 / 기타','포토존'];
-const exhibitionId=entries.push(['홈베이스','전시 안내',exhibitions.map((title,i)=>'전시 '+(i+1)+' '+title).join(' ')]);
+const exhibitions=['교과 활동 작품','동아리 / 교내 행사','포토존'];
+const photoGuide='친구들과 폴라로이드 사진을 남겨 보세요!\n리플릿 도장을 모두 채웠다면 포토존에서 투명 백팩을 들고 있는 김보경 선생님을 찾아 상품을 받아 가세요.';
+const exhibitionId=entries.push(['홈베이스','전시 안내',exhibitions.map((title,i)=>'전시 '+(i+1)+' '+title).join(' '),'',photoGuide]);
 const buildings=['본관','후관','별관'];
 const colors=[['#5d70bb','#4256a2','#eaf0ff'],['#d36786','#ab3659','#ffedf2'],['#359c98','#126c69','#e0f6f5']];
 /** 도면의 숫자는 부스 번호, 문자열은 길찾기 표식, 0은 미운영 공간. */
 /** @type {Record<number,(number|string)[]>[]} */
 const plans=[
  {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,25,12,13,14,22,'계단','화장실'],3:[exhibitionId,15,16,24,0,'계단','화장실']},
- {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,exhibitionId,18,0,0,0,0,20,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
+ {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,exhibitionId,20,0,27,0,0,18,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
  {'-1':[0,'급식소 입구'],1:[0,0,0,0,'화장실','현관',23],2:[0,0,0,0,'화장실','계단'],3:['정보검색실',19,0,0,0,'화장실','계단']}
 ];
 let building=0, floor=2, selected=0;
@@ -131,9 +133,12 @@ function drawMap(rooms){
     case '1:2':
       body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+
         home+hall+strip(rooms.slice(3));break;
-    case '1:4':case '1:3':
+    case '1:3':
+      body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
+        strip(rooms.slice(0,3))+cell(rooms[3])+strip(rooms.slice(4),'1fr .48fr 1.1fr .23fr .23fr 1.1fr 1fr');break;
+    case '1:4':
       body='<div class="upper"><div class="wing">'+hall+strip([0,0,0])+'</div>'+cell(rooms[3])+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
-        (floor===4?strip(rooms.slice(4),'1fr 1fr .4fr 1fr 1fr 1fr'):strip(rooms.slice(4),'1.2fr 1fr .9fr .4fr .4fr 1.15fr 1.15fr'));break;
+        strip(rooms.slice(4),'1fr 1fr .4fr 1fr 1fr 1fr');break;
     case '1:1':
       body='<div class="upper">'+cell(0)+cell('로비')+cell('출입구')+cell('화장실')+cell(0)+cell(0)+'</div>'+hall+strip(rooms.slice(2),'1.6fr 1.2fr 1fr 1.2fr .6fr 1.2fr 1.3fr');break;
     case '2:1':
@@ -163,13 +168,13 @@ function findBooth(id){
 /** @param {number} id */
 function locationOf(id){
  const [b,f]=findBooth(id);
- return (id>=25?'본관·후관 공용':buildings[b])+' '+f+'층'+(id===23?'':' · '+entries[id-1][0]);
+ return ([25,26,exhibitionId].includes(id)?'본관·후관 공용':buildings[b])+' '+f+'층'+(id===23?'':' · '+entries[id-1][0]);
 }
 /** @param {number} id */
 function description(id){
  const [room,name,info,club]=entries[id-1];
- if(id===exhibitionId)return '<div class="copy exhibition"><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong><dl>'+exhibitions.map((title,i)=>'<dt>전시 '+(i+1)+'</dt><dd>'+title+'</dd>').join('')+'</dl></div>';
- const host=club||(id<17?room[0]+'학년 '+room[2]+'반':id===25?'학부모회':'특별 부스');
+ if(id===exhibitionId)return '<div class="copy exhibition"><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong><dl>'+exhibitions.map((title,i)=>'<dt>전시 '+(i+1)+'</dt><dd>'+title+'</dd>').join('')+'</dl><p>'+photoGuide+'</p></div>';
+ const host=club||(id<17?room[0]+'학년 '+room[2]+'반':'특별 부스');
  return '<div class="hero">'+art(id)+'</div><div class="copy"><div class="host">'+badge(id)+host+'</div><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong>'+(info?'<p>'+info+'</p>':'')+'</div>';
 }
 /** @param {number} [id] */
@@ -284,7 +289,7 @@ document.addEventListener('pointerover',e=>{
  const r=button.getBoundingClientRect();
  const w=preview.offsetWidth,h=preview.offsetHeight;
  preview.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
- preview.style.top=Math.max(8,r.top>h+16?r.top-h-8:r.bottom+8)+'px';
+ preview.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top>h+16?r.top-h-8:r.bottom+8))+'px';
 });
 document.addEventListener('pointerout',e=>{
  const item=/** @type {HTMLElement} */(e.target).closest('main [data-id]');

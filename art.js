@@ -26,7 +26,8 @@ const drawings = [
 '<g transform="rotate(10 26 26)"><path fill="white" d="M7 4H45V48H7Z"/><path fill="#98ceff" d="M12 9H40V36H12Z"/><circle cx="32" cy="16" r="4" fill="#ffdc8b"/><path fill="#77d7ac" d="M12 29L21 20L31 30L36 26L40 31V36H12Z"/></g>',
 '<circle cx="26" cy="11" r="8" fill="#ffda80"/><path d="M26 16V25" stroke-width="4"/><path fill="#ff8ead" d="M26 47C-16 23 18 12 26 26C37 11 65 25 26 47Z"/><path d="M15 30L18 27" stroke="white"/>',
 '<path fill="#ff8586" d="M9 21H43L39 47H13Z"/><path d="M17 23L19 44M26 23V44M35 23L33 44" stroke="white" stroke-width="5"/><path fill="#ffe192" d="M9 23Q-1 12 11 12Q10 3 20 8Q28 -2 34 8Q45 6 43 14Q53 15 44 23Z"/>',
-'<g transform="rotate(35 26 26)"><rect x="22" y="16" width="8" height="34" rx="4" fill="#ffcf77"/><rect x="9" y="9" width="34" height="17" rx="3" fill="#ff8d95"/><path d="M16 10V25M36 10V25"/></g><path d="M6 8L11 13M4 19H9M41 41H49M45 37V45"/>'
+'<g transform="rotate(35 26 26)"><rect x="22" y="16" width="8" height="34" rx="4" fill="#ffcf77"/><rect x="9" y="9" width="34" height="17" rx="3" fill="#ff8d95"/><path d="M16 10V25M36 10V25"/></g><path d="M6 8L11 13M4 19H9M41 41H49M45 37V45"/>',
+'<rect x="7" y="6" width="31" height="40" rx="4" fill="#aee8da"/><path d="M14 6V46M19 15H31M19 21H28M19 27H24"/><path fill="#ffcf75" d="M25 33L42 10Q46 5 50 13L32 37L23 41Z"/><path fill="#ff9fb3" d="M39 14L42 10Q46 5 50 13L46 18Z"/><path fill="white" d="M25 33L32 37L23 41Z"/>'
 ];
 /** @param {number} id */
 function art(id) {
