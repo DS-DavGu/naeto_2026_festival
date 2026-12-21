@@ -217,6 +217,8 @@ body:has(#detail.located[open]){overflow:visible}
 .located .copy{padding:20px 20px 26px}
 .located h3{font-size:21px}
 .located .copy p{clear:both;margin-top:12px;padding-top:10px}
+:is(#detail,#preview) .exhibition dd p{margin-top:5px;padding:0;border:0;font-size:14px;line-height:1.5}
+@media(max-width:599px){#detail.located:has(.exhibition){max-height:65dvh}}
 @media(min-width:600px) and (max-width:899px){
  #detail.located{margin:auto auto 0;width:96%}
 }

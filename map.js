@@ -51,9 +51,13 @@ const entries = [
  ['오일러실','필사(筆寫)적','책 속의 구절이나 시어를 다양한 재료에 필사해 보고 독서대도 직접 만들어 보세요.','책피움','필사적 수학']
 ];
 // 세 전시는 한 공간을 공유하며 체험 부스 번호와 구분한다.
-const exhibitions=['교과 활동 작품','동아리 / 교내 행사','포토존'];
-const photoGuide='친구들과 폴라로이드 사진을 남겨 보세요!\n리플릿 도장을 모두 채웠다면 포토존에서 투명 백팩을 들고 있는 김보경 선생님을 찾아 상품을 받아 가세요.';
-const exhibitionId=entries.push(['홈베이스','전시 안내',exhibitions.map((title,i)=>'전시 '+(i+1)+' '+title).join(' '),'',photoGuide]);
+/** @type {{title:string, guide?:string}[]} */
+const exhibitions=[
+ {title:'교과 활동 작품'},
+ {title:'동아리 / 교내 행사'},
+ {title:'포토존',guide:'포토존에서 친구들과 폴라로이드 사진을 남겨 보세요!\n리플릿 도장을 모두 채운 사람은 포토존에서 투명 백팩을 들고 있는 김보경 선생님을 찾아와 상품을 받아 가세요!'}
+];
+const exhibitionId=entries.push(['홈베이스','전시 안내',exhibitions.map(({title,guide=''},i)=>'전시 '+(i+1)+' '+title+' '+guide).join(' ')]);
 const buildings=['본관','후관','별관'];
 const colors=[['#5d70bb','#4256a2','#eaf0ff'],['#d36786','#ab3659','#ffedf2'],['#359c98','#126c69','#e0f6f5']];
 /** 도면의 숫자는 부스 번호, 문자열은 길찾기 표식, 0은 미운영 공간. */
@@ -69,7 +73,7 @@ function badge(id){return '<b class="num">'+id+'</b>'}
 /** @param {number} id @param {boolean} [search] */
 function row(id,search=false){
   const [room,name]=entries[id-1];
-  if(id===exhibitionId)return '<button class="row exhibit" data-id="'+id+'">'+art(3)+'<span><b>전시 안내</b><em>'+locationOf(id)+'</em><em>'+exhibitions.join(' · ')+'</em></span></button>';
+  if(id===exhibitionId)return '<button class="row exhibit" data-id="'+id+'">'+art(3)+'<span><b>전시 안내</b><em>'+locationOf(id)+'</em><em>'+exhibitions.map(item=>item.title).join(' · ')+'</em></span></button>';
   return '<button class="row" data-id="'+id+'">'+badge(id)+art(id)+'<span><b>'+name+'</b><em>'+(search?locationOf(id):room)+'</em></span></button>';
 }
 function render(){
@@ -173,7 +177,9 @@ function locationOf(id){
 /** @param {number} id */
 function description(id){
  const [room,name,info,club]=entries[id-1];
- if(id===exhibitionId)return '<div class="copy exhibition"><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong><dl>'+exhibitions.map((title,i)=>'<dt>전시 '+(i+1)+'</dt><dd>'+title+'</dd>').join('')+'</dl><p>'+photoGuide+'</p></div>';
+ if(id===exhibitionId)return '<div class="copy exhibition"><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong><dl>'+exhibitions.map(({title,guide},i)=>
+   '<dt>전시 '+(i+1)+'</dt><dd>'+title+(guide?'<p>'+guide+'</p>':'')+'</dd>'
+ ).join('')+'</dl></div>';
  const host=club||(id<17?room[0]+'학년 '+room[2]+'반':'특별 부스');
  return '<div class="hero">'+art(id)+'</div><div class="copy"><div class="host">'+badge(id)+host+'</div><h3>'+name+'</h3><strong>'+locationOf(id)+'</strong>'+(info?'<p>'+info+'</p>':'')+'</div>';
 }
