@@ -44,7 +44,7 @@ const entries = [
  ['가우스실','벼룩시장','중고 물품을 파는 벼룩시장을 체험해 보세요.','보물장터','수학'],
  ['다솜반','바닥 컬링 ‘보치아’: 굴리고, 점수따고, 뽑고','공을 굴려 점수를 얻고 뽑기에 도전해 보세요.'],
  ['교육복지실','행운상점','새해의 행운과 따뜻한 마음을 충전하는 힐링 체험\n① 나만의 행운 키링 만들기\n② 두근두근 새해 행운 뽑기\n③ 마음 온도 1도 올리기'],
- ['1층 전체 안내','포토부스','친구들과 함께 축제에서 인생네컷을 남겨 보세요! 인화 사진도 받아 갈 수 있어요.'],
+ ['홈베이스 게임 부스 구역','포토부스','친구들과 함께 축제에서 인생네컷을 남겨 보세요! 인화 사진도 받아 갈 수 있어요.','','도서관 앞 도서실'],
  ['3학년 상담실','마음을 잇는 우정 키링 공방','친구와 짝을 지어 우정 키링을 만들고 서로에게 짧은 편지도 남겨 보세요.\n쫀득돌, 물라스틱, 행운의 거북이, 걱정인형, 아크릴, 비즈 등 다양한 키링 중에서 고를 수 있어요.','학생자치회'],
  ['홈베이스 피아노 옆','내토분식(먹거리 부스)','학부모회에서 준비한 다양한 간식을 즐겨 보세요.\n다른 부스 체험 도장을 3번, 5번 받으면 각각 이용할 수 있어요.','학부모회','학부모회 부스'],
  ['홈베이스 도서관 앞','학교폭력 OUT 게임','두더지 잡기, 펀치 게임, 농구 슈팅 게임에 도전해 보세요.\n다른 부스 체험 도장을 2번, 3번, 4번 받으면 각각 이용할 수 있어요.','','도서실'],
@@ -63,9 +63,9 @@ const colors=[['#5d70bb','#4256a2','#eaf0ff'],['#d36786','#ab3659','#ffedf2'],['
 /** 도면의 숫자는 부스 번호, 문자열은 길찾기 표식, 0은 미운영 공간. */
 /** @type {Record<number,(number|string)[]>[]} */
 const plans=[
- {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,25,12,13,14,22,'계단','화장실'],3:[exhibitionId,15,16,24,0,'계단','화장실']},
- {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,25,11,10,9,8,7,6],3:[0,0,0,exhibitionId,20,0,27,0,0,18,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
- {'-1':[0,'급식소 입구'],1:[0,0,0,0,'화장실','현관',23],2:[0,0,0,0,'화장실','계단'],3:['정보검색실',19,0,0,0,'화장실','계단']}
+ {'-1':[0,'급식소',0,0,0,'현관',0],1:['중앙현관',0,0,0,0,0,'계단','화장실'],2:[26,23,25,12,13,14,22,'계단','화장실'],3:[exhibitionId,15,16,24,0,'계단','화장실']},
+ {1:[0,'로비',0,'보건실',0,'출입구',0,'화장실',21],2:['도서실',26,23,25,11,10,9,8,7,6],3:[0,0,0,exhibitionId,20,0,27,0,0,18,17],4:[0,0,0,'홈베이스',5,4,0,3,2,1]},
+ {'-1':[0,'급식소 입구'],1:[0,0,0,0,'화장실','현관'],2:[0,0,0,0,'화장실','계단'],3:['정보검색실',19,0,0,0,'화장실','계단']}
 ];
 let building=0, floor=2, selected=0;
 /** @param {number} id */
@@ -117,8 +117,9 @@ function drawMap(rooms){
   const cell=v=>{
     if(v===exhibitionId)return '<button class="exhibit" data-id="'+v+'" aria-label="3층 홈베이스 전시 안내">'+art(3)+'<b>전시</b><span>홈베이스</span></button>';
     if(typeof v==='number'&&v){
-      const label=({19:'진로실',23:'별관 1층 · 포토부스',25:'피아노 옆',26:'도서관 앞'})[v]||entries[v-1][0];
-      return '<button data-id="'+v+'" aria-label="'+v+'번 '+label+' '+entries[v-1][1]+'">'+badge(v)+art(v)+'<span>'+label+'</span></button>';
+      const [room,name]=entries[v-1];
+      const label=({23:name,25:'피아노 옆',26:'도서관 앞'})[v]||room;
+      return '<button data-id="'+v+'" aria-label="'+v+'번 '+room+' '+name+'">'+badge(v)+art(v)+'<span>'+label+'</span></button>';
     }
     const icon=icons[v];
     return '<div class="idle">'+(icon?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>':'')+(v||'')+'</div>';
@@ -126,7 +127,7 @@ function drawMap(rooms){
   /** @param {(string|number)[]} items @param {string} [tracks] */
   const strip=(items,tracks='')=>'<div class="strip" style="grid-template-columns:'+(tracks||'repeat('+items.length+',1fr)')+'">'+items.map(cell).join('')+'</div>';
   const hall='<div class="hall">복도</div>';
-  const home=floor===2?'<div class="home"><strong>공용 홈베이스</strong>'+rooms.slice(0,building===1?3:2).map(cell).join('')+'</div>':'';
+  const home=floor===2&&building!==2?'<div class="home"><strong>공용 홈베이스</strong>'+rooms.slice(0,-6).map(cell).join('')+'</div>':'';
   const stairs='<div class="side">'+cell('계단')+cell('화장실')+'</div>';
   let body='';
   switch(key){
@@ -136,7 +137,7 @@ function drawMap(rooms){
       body=cell('중앙현관')+'<div class="wing">'+hall+strip(rooms.slice(1,6),'1fr 1fr 1fr 1.8fr 1.7fr')+'</div>'+stairs;break;
     case '1:2':
       body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell('계단')+'</div>'+
-        home+hall+strip(rooms.slice(3));break;
+        home+hall+strip(rooms.slice(-6));break;
     case '1:3':
       body='<div class="upper">'+cell('계단')+cell('화장실')+cell(0)+cell(0)+cell(0)+cell('계단')+'</div>'+hall+
         strip(rooms.slice(0,3))+cell(rooms[3])+strip(rooms.slice(4),'1fr .48fr 1.1fr .23fr .23fr 1.1fr 1fr');break;
@@ -146,7 +147,7 @@ function drawMap(rooms){
     case '1:1':
       body='<div class="upper">'+cell(0)+cell('로비')+cell('출입구')+cell('화장실')+cell(0)+cell(0)+'</div>'+hall+strip(rooms.slice(2),'1.6fr 1.2fr 1fr 1.2fr .6fr 1.2fr 1.3fr');break;
     case '2:1':
-      body='<div class="photo">'+cell(23)+'</div><div class="annex">'+strip([0,0,0])+'<div class="wing">'+hall+strip([0,'화장실'])+'</div>'+cell('현관')+'</div>';break;
+      body=strip(rooms.slice(0,3))+'<div class="wing">'+hall+strip(rooms.slice(3,5))+'</div>'+cell(rooms[5]);break;
     case '2:2':case '2:3':
       body=cell(rooms[0])+'<div class="wing">'+hall+strip(rooms.slice(1,-1),floor===3?'1.35fr .7fr .6fr .5fr 1fr':'1fr 1fr 1fr 1fr')+'</div>'+cell('계단');break;
     default:body=strip(rooms,building===0?'.45fr 1.85fr 1fr 1fr .45fr 1fr .5fr':'4fr 1fr');
@@ -172,7 +173,7 @@ function findBooth(id){
 /** @param {number} id */
 function locationOf(id){
  const [b,f]=findBooth(id);
- return ([25,26,exhibitionId].includes(id)?'본관·후관 공용':buildings[b])+' '+f+'층'+(id===23?'':' · '+entries[id-1][0]);
+ return ([23,25,26,exhibitionId].includes(id)?'본관·후관 공용':buildings[b])+' '+f+'층 · '+entries[id-1][0];
 }
 /** @param {number} id */
 function description(id){
